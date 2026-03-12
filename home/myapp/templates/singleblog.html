@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div id="page">
+    <div id="body">
+        <div class="header">
+            <div>
+                <h1>{{ blog.title }}</h1>
+            </div>
+        </div>
+
+        <div class="singlepost">
+            <div class="featured">
+                {% if blog.image %}
+                    <img src="{{ blog.image.url }}" alt="{{ blog.title }}">
+                {% endif %}
+
+                <h1>{{ blog.title }}</h1>
+                <span>{{ blog.content }}</span>
+
+                <a href="" class="load">Back to Blog</a>
+            </div>
+
+            <div class="sidebar">
+                <h1>Recent Posts</h1>
+                {% for recent in recent_posts %}
+                    <h2>{{ recent.title }}</h2>
+                    <a href="{% url 'single_post' recent.id %}" class="more">Read More</a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock body %}

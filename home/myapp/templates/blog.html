@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block body %}
+<div id="body">
+    <div class="header">
+        <div>
+            <h1>Blog</h1>
+        </div>
+    </div>
+    <div class="blog">
+        <div class="featured">
+            <ul>
+                {% for blog in blogs %}
+                <li>
+                    {% if blog.image %}
+                        <img src="{{ blog.image.url }}" alt="{{ blog.Productname }}">
+                    {% else %}
+                        <p>No image available</p>
+                    {% endif %}
+                    <div>
+                        <h1>{{ blog.Productname }}</h1>
+                        <span>By Admin on {{ blog.date }}</span>
+                        <p>{{ blog.des }}</p>
+                        <a href="{% url 'singleblog' blog.id %}" class="more">Read More</a>
+                    </div>
+                </li>
+                {% empty %}
+                <li>No blog posts found.</li>
+                {% endfor %}
+            </ul>
+            <a href="blog.html" class="load">Load More</a>
+        </div>
+
+        <div class="sidebar">
+            <h1>Recent Posts</h1>
+            {% for blog in blogs|slice:":1" %}
+                {% if blog.image %}
+                    <img src="{{ blog.image.url }}" alt="{{ blog.Productname }}">
+                {% else %}
+                    <p>No image available</p>
+                {% endif %}
+                <h2>{{ blog.Productname }}</h2>
+                <span>By Admin on {{ blog.date }}</span>
+                <p>{{ blog.des }}</p>
+                <a href="{% url 'singleblog' blog.id %}" class="more">Read More</a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock body %}
